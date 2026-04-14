@@ -1,11 +1,13 @@
 package com.fleep.taskmanager;
+import java.time.LocalDate;
 
 public class Main {
-    static void main() {
-        System.out.println(String.format("Hello and welcome!"));
+    public static void main(String[] args) {
+        TaskManager taskManager = new TaskManager();
 
-        for (int i = 1; i <= 5; i++) {
-            System.out.println("i = " + i);
-        }
+        taskManager.addTask("Buy groceries", LocalDate.of(2026, 4, 20), Priority.HIGH);
+        taskManager.addTask("Clean room", LocalDate.of(2026, 4, 22), Priority.LOW);
+
+        taskManager.printAllTasks();
     }
 }

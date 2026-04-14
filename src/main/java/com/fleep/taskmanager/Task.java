@@ -9,11 +9,12 @@ public class Task {
     private int taskId;
 
 
-    public Task(String title, LocalDate dueDate, Priority priority, boolean isCompleted) {
+    public Task(String title, LocalDate dueDate, Priority priority, boolean isCompleted, int taskId) {
         this.title = title;
         this.dueDate = dueDate;
         this.priority = priority;
         this.isCompleted = isCompleted;
+        this.taskId = taskId;
     }
 
     @Override
