@@ -13,6 +13,6 @@ public class Main {
         taskManager.addTask("Buy groceries", LocalDate.of(2026, 4, 20), Priority.HIGH);
         taskManager.addTask("Clean room", LocalDate.of(2026, 4, 22), Priority.LOW);
 
-        taskManager.printAllTasks();
+        taskManager.getAllTasks();
     }
 }
