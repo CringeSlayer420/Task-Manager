@@ -1,20 +1,28 @@
-package com.fleep.taskmanager;
+package com.fleep.taskmanager.model;
+
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "tasks")
 public class Task {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int taskId;
+
     private String title;
     private LocalDate dueDate;
     private Priority priority;
     private boolean isCompleted;
-    private int taskId;
 
+    public Task(){}
 
-    public Task(String title, LocalDate dueDate, Priority priority, boolean isCompleted, int taskId) {
+    public Task(String title, LocalDate dueDate, Priority priority, boolean isCompleted) {
         this.title = title;
         this.dueDate = dueDate;
         this.priority = priority;
         this.isCompleted = isCompleted;
-        this.taskId = taskId;
     }
 
     @Override

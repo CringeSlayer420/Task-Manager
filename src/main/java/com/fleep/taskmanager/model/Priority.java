@@ -1,4 +1,4 @@
-    package com.fleep.taskmanager;
+    package com.fleep.taskmanager.model;
 
     public enum Priority {
         LOW,

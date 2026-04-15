@@ -1,5 +1,10 @@
 package com.fleep.taskmanager;
+import com.fleep.taskmanager.model.Priority;
+import com.fleep.taskmanager.service.TaskManager;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
 import java.time.LocalDate;
+@SpringBootApplication
 
 public class Main {
     public static void main(String[] args) {
