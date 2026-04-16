@@ -1,18 +1,31 @@
 package com.fleep.taskmanager;
+
 import com.fleep.taskmanager.model.Priority;
 import com.fleep.taskmanager.service.TaskManager;
+import org.jspecify.annotations.NonNull;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.time.LocalDate;
+
 @SpringBootApplication
+public class Main implements CommandLineRunner {
+    private final TaskManager taskManager;
 
-public class Main {
+    public Main(TaskManager taskManager) {
+        this.taskManager = taskManager;
+    }
+
     public static void main(String[] args) {
-        TaskManager taskManager = new TaskManager();
+        SpringApplication.run(Main.class, args);
 
-        taskManager.addTask("Buy groceries", LocalDate.of(2026, 4, 20), Priority.HIGH);
-        taskManager.addTask("Clean room", LocalDate.of(2026, 4, 22), Priority.LOW);
+    }
 
-        taskManager.getAllTasks();
+    @Override
+    public void run(String @NonNull ... args) throws Exception {
+        taskManager.addTask("Buy groceries", LocalDate.of(2026, 4, 29), Priority.HIGH);
+        taskManager.addTask("Clean the house", LocalDate.of(2026, 4, 29), Priority.MEDIUM);
+        taskManager.getAllTasks().forEach(System.out::println);
     }
 }

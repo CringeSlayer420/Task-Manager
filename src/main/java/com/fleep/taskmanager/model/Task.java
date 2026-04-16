@@ -11,9 +11,11 @@ public class Task {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int taskId;
 
+    @Enumerated(EnumType.STRING)
+    private Priority priority;
+
     private String title;
     private LocalDate dueDate;
-    private Priority priority;
     private boolean isCompleted;
 
     public Task(){}
@@ -32,6 +34,7 @@ public class Task {
                 ", dueDate=" + dueDate +
                 ", priority=" + priority +
                 ", isCompleted=" + isCompleted +
+                ", taskId=" + taskId +
                 '}';
 
     }
@@ -47,7 +50,6 @@ public class Task {
     public LocalDate getDueDate() {
         return dueDate;
     }
-
 
     public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
