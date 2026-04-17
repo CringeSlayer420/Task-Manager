@@ -1,5 +1,7 @@
 package com.fleep.taskmanager.service;
 
+import com.fleep.taskmanager.dto.UpdateDueDateRequest;
+import com.fleep.taskmanager.dto.UpdateTitleRequest;
 import com.fleep.taskmanager.model.Priority;
 import com.fleep.taskmanager.model.Task;
 import com.fleep.taskmanager.repository.TaskRepository;
