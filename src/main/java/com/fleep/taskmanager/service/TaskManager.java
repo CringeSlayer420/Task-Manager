@@ -1,7 +1,6 @@
 package com.fleep.taskmanager.service;
 
-import com.fleep.taskmanager.dto.UpdateDueDateRequest;
-import com.fleep.taskmanager.dto.UpdateTitleRequest;
+import com.fleep.taskmanager.exception.TaskNotFoundException;
 import com.fleep.taskmanager.model.Priority;
 import com.fleep.taskmanager.model.Task;
 import com.fleep.taskmanager.repository.TaskRepository;
@@ -31,51 +30,60 @@ public class TaskManager {
 
     }
 
-    public boolean removeTask(int taskId) {
+    public void removeTask(int taskId) {
         if (taskRepository.existsById(taskId)) {
             taskRepository.deleteById(taskId);
-            return true;
         } else {
-            return false;
+            throw new TaskNotFoundException(taskId);
         }
     }
 
-    public boolean toggleCompleted(int taskId) {
+    public Task toggleCompleted(int taskId) {
         Optional<Task> optional = taskRepository.findById(taskId);
         if (optional.isPresent()) {
             Task task = optional.get();
             task.setCompleted(!task.isCompleted());
             taskRepository.save(task);
-            return true;
+            return task;
         } else {
-            return false;
+            throw new TaskNotFoundException(taskId);
         }
     }
 
-    public boolean updateTitle(int taskId, String title) {
+    public Task updateTitle(int taskId, String title) {
         Optional<Task> optional = taskRepository.findById(taskId);
-        optional.ifPresent(task -> {
+        if(optional.isPresent()) {
+            Task task = optional.get();
             task.setTitle(title);
             taskRepository.save(task);
-        });
-        return optional.isPresent();
+            return task;
+        } else {
+            throw new TaskNotFoundException(taskId);
+        }
     }
 
-    public boolean updateDueDate(int taskId, LocalDate dueDate) {
+
+    public Task updateDueDate(int taskId, LocalDate dueDate) {
         Optional<Task> optional = taskRepository.findById(taskId);
-        optional.ifPresent(task -> {
+        if(optional.isPresent()) {
+            Task task = optional.get();
             task.setDueDate(dueDate);
             taskRepository.save(task);
-        });
-        return optional.isPresent();
+            return task;
+        } else {
+            throw new TaskNotFoundException(taskId);
+        }
     }
 
-    public boolean updatePriority(int taskId, Priority priority) {
+    public Task updatePriority(int taskId, Priority priority) {
         Optional<Task> optional = taskRepository.findById(taskId);
-        optional.ifPresent(task -> {
+        if(optional.isPresent()) {
+            Task task = optional.get();
             task.setPriority(priority);
             taskRepository.save(task);
-        });
-        return optional.isPresent();
+            return task;
+        } else {
+            throw new TaskNotFoundException(taskId);
+        }
     }
 }

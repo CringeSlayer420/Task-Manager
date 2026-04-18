@@ -1,10 +1,13 @@
-package com.fleep.taskmanager.dto;
+    package com.fleep.taskmanager.dto;
 
-import java.time.LocalDate;
+    import jakarta.validation.constraints.Future;
 
-public class UpdateDueDateRequest {
-    private LocalDate dueDate;
-    public LocalDate getDueDate() {
-        return dueDate;
+    import java.time.LocalDate;
+
+    public class UpdateDueDateRequest {
+        @Future
+        private LocalDate dueDate;
+        public LocalDate getDueDate() {
+            return dueDate;
+        }
     }
-}

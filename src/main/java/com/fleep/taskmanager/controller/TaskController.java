@@ -5,6 +5,7 @@ import com.fleep.taskmanager.dto.UpdateDueDateRequest;
 import com.fleep.taskmanager.dto.UpdatePriorityRequest;
 import com.fleep.taskmanager.dto.UpdateTitleRequest;
 import com.fleep.taskmanager.model.Task;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,37 +30,37 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<Task> addTask(@RequestBody AddTaskRequest request) {
+    public ResponseEntity<Task> addTask(@Valid @RequestBody AddTaskRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(taskManager.addTask(request.getTitle(), request.getDueDate(), request.getPriority()));
     }
 
     @DeleteMapping("/{taskId}")
     public ResponseEntity<Void> removeTask(@PathVariable int taskId) {
-        boolean removed = taskManager.removeTask(taskId);
-        return removed ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
+        taskManager.removeTask(taskId);
+        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/{taskId}/toggle")
-    public ResponseEntity<Boolean> toggleCompleted(@PathVariable int taskId) {
-        boolean updated = taskManager.toggleCompleted(taskId);
-        return updated ? ResponseEntity.ok(true) : ResponseEntity.notFound().build();
+    public ResponseEntity<Task> toggleCompleted(@PathVariable int taskId) {
+        Task task = taskManager.toggleCompleted(taskId);
+        return ResponseEntity.ok(task);
     }
 
     @PutMapping("/{taskId}/title")
-    public ResponseEntity<Boolean> updateTitle(@PathVariable int taskId, @RequestBody UpdateTitleRequest request) {
-        boolean updated = taskManager.updateTitle(taskId, request.getTitle());
-        return updated ? ResponseEntity.ok(true) : ResponseEntity.notFound().build();
+    public ResponseEntity<Task> updateTitle(@PathVariable int taskId, @Valid @RequestBody UpdateTitleRequest request) {
+        Task task = taskManager.updateTitle(taskId, request.getTitle());
+        return ResponseEntity.ok(task);
     }
 
     @PutMapping("/{taskId}/due-date")
-    public ResponseEntity<Boolean> updateDueDate(@PathVariable int taskId, @RequestBody UpdateDueDateRequest request) {
-        boolean updated = taskManager.updateDueDate(taskId, request.getDueDate());
-        return updated ? ResponseEntity.ok(true) : ResponseEntity.notFound().build();
+    public ResponseEntity<Task> updateDueDate(@PathVariable int taskId, @Valid @RequestBody UpdateDueDateRequest request) {
+        Task task = taskManager.updateDueDate(taskId, request.getDueDate());
+        return ResponseEntity.ok(task);
     }
 
     @PutMapping("/{taskId}/priority")
-    public ResponseEntity<Boolean> updatePriority(@PathVariable int taskId, @RequestBody UpdatePriorityRequest request) {
-        boolean updated = taskManager.updatePriority(taskId, request.getPriority());
-        return updated ? ResponseEntity.ok(true) : ResponseEntity.notFound().build();
+    public ResponseEntity<Task> updatePriority(@PathVariable int taskId, @Valid @RequestBody UpdatePriorityRequest request) {
+        Task task = taskManager.updatePriority(taskId, request.getPriority());
+        return ResponseEntity.ok(task);
     }
 }
