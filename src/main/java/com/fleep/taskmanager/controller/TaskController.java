@@ -1,9 +1,6 @@
 package com.fleep.taskmanager.controller;
 
-import com.fleep.taskmanager.dto.AddTaskRequest;
-import com.fleep.taskmanager.dto.UpdateDueDateRequest;
-import com.fleep.taskmanager.dto.UpdatePriorityRequest;
-import com.fleep.taskmanager.dto.UpdateTitleRequest;
+import com.fleep.taskmanager.dto.*;
 import com.fleep.taskmanager.model.Task;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -46,21 +43,9 @@ public class TaskController {
         return ResponseEntity.ok(task);
     }
 
-    @PutMapping("/{taskId}/title")
-    public ResponseEntity<Task> updateTitle(@PathVariable int taskId, @Valid @RequestBody UpdateTitleRequest request) {
-        Task task = taskManager.updateTitle(taskId, request.getTitle());
-        return ResponseEntity.ok(task);
-    }
-
-    @PutMapping("/{taskId}/due-date")
-    public ResponseEntity<Task> updateDueDate(@PathVariable int taskId, @Valid @RequestBody UpdateDueDateRequest request) {
-        Task task = taskManager.updateDueDate(taskId, request.getDueDate());
-        return ResponseEntity.ok(task);
-    }
-
-    @PutMapping("/{taskId}/priority")
-    public ResponseEntity<Task> updatePriority(@PathVariable int taskId, @Valid @RequestBody UpdatePriorityRequest request) {
-        Task task = taskManager.updatePriority(taskId, request.getPriority());
+    @PatchMapping("/{taskId}")
+    public ResponseEntity<Task> updateTask(@PathVariable int taskId, @Valid @RequestBody UpdateTaskRequest request) {
+        Task task = taskManager.updateTask(taskId, request);
         return ResponseEntity.ok(task);
     }
 }
