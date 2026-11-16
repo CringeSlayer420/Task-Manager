@@ -27,7 +27,7 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<Task> addTask(@Valid @RequestBody AddTaskRequest request) {
+    public ResponseEntity<Task> addTask(@Valid @RequestBody TaskRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(taskManager.addTask(request.getTitle(), request.getDueDate(), request.getPriority()));
     }
 
@@ -43,8 +43,8 @@ public class TaskController {
         return ResponseEntity.ok(task);
     }
 
-    @PatchMapping("/{taskId}")
-    public ResponseEntity<Task> updateTask(@PathVariable int taskId, @Valid @RequestBody UpdateTaskRequest request) {
+    @PutMapping("/{taskId}")
+    public ResponseEntity<Task> updateTask(@PathVariable int taskId, @Valid @RequestBody TaskRequest request) {
         Task task = taskManager.updateTask(taskId, request);
         return ResponseEntity.ok(task);
     }

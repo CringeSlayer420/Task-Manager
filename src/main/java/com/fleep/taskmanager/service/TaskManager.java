@@ -1,6 +1,6 @@
 package com.fleep.taskmanager.service;
 
-import com.fleep.taskmanager.dto.UpdateTaskRequest;
+import com.fleep.taskmanager.dto.TaskRequest;
 import com.fleep.taskmanager.exception.TaskNotFoundException;
 import com.fleep.taskmanager.model.Priority;
 import com.fleep.taskmanager.model.Task;
@@ -51,22 +51,12 @@ public class TaskManager {
         }
     }
 
-    public Task updateTask(int taskId, UpdateTaskRequest request) {
-        Optional<Task> optional = taskRepository.findById(taskId);
-        if(optional.isPresent()) {
-            Task task = optional.get();
-            if(request.getTitle() != null) {
-                task.setTitle(request.getTitle());
-            }
-            if(request.getDueDate() != null) {
-                task.setDueDate(request.getDueDate());
-            }
-            if(request.getPriority() != null) {
-                task.setPriority(request.getPriority());}
-            taskRepository.save(task);
-            return task;
-        } else {
-            throw new TaskNotFoundException(taskId);
-        }
+    public Task updateTask(int taskId, TaskRequest request) {
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new TaskNotFoundException(taskId));
+        task.setTitle(request.getTitle());
+        task.setDueDate(request.getDueDate());
+        task.setPriority(request.getPriority());
+        return taskRepository.save(task);
     }
 }
